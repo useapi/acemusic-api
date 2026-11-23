@@ -62,6 +62,8 @@ A song costs 2 credits, from $0.013 on Artist billed yearly to $0.023 on Artist 
 
 ## MCP server
 
+[![ACE Music MCP connector](https://glama.ai/mcp/connectors/net.useapi/acemusic/badges/score.svg)](https://glama.ai/mcp/connectors/net.useapi/acemusic)
+
 useapi.net also runs a hosted [Model Context Protocol](https://modelcontextprotocol.io) server for ACE Music, so an AI assistant such as the Claude app, ChatGPT, Claude Code, Cursor or VS Code Copilot can make songs on your ACE Music account. It has 15 tools: songs from an idea or your own lyrics, covers, remixes, edits, mashups, stems, scores, downloads, the lyrics and style writers, uploads, jobs and accounts. Nothing to install or run locally.
 
 - Endpoint: `https://api.useapi.net/v1/acemusic/mcp`
