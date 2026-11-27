@@ -118,6 +118,8 @@ The install asks for your useapi.net API token and keeps it in the system keycha
 
 [useapi.net](https://useapi.net/?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api) is a third-party REST API for AI websites, not affiliated with ACE Music or Timedomain. The ACE Music API runs on your [ACE Music subscription](https://acemusic.ai/pricing/), so you make songs at its plan credit prices. See the [model matrix](https://useapi.net/model-matrix?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api) and pricing on the [API overview](https://useapi.net/docs/api-acemusic-v1?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api).
 
+Is ACE Music working right now? See the [status page](https://useapi.net/status?api=acemusic&utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api).
+
 Visit our [Discord Server](https://discord.gg/w28uK3cnmF) or [Telegram Channel](https://t.me/use_api) for any support questions and concerns.
 
 We regularly post guides and tutorials on the [YouTube Channel](https://www.youtube.com/@useapi-net).
