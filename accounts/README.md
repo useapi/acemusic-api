@@ -20,12 +20,13 @@ export ACEMUSIC_EMAIL=you@example.com   # optional
 ```bash
 node accounts.mjs                                        # every account: plan, maxJobs, health
 python3 accounts.py --credits --email you@example.com    # live plan, credits left, models and limits
-ACEMUSIC_PASSWORD='…' node accounts.mjs --add --email you@example.com
+ACEMUSIC_ACE_RT='…' node accounts.mjs --add            # add an account with its ace_rt cookie
 python3 accounts.py --max-jobs 2 --email you@example.com
 ```
 
-- [POST /accounts](https://useapi.net/docs/api-acemusic-v1/post-acemusic-accounts?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api) signs in to ACE Music with the email and password you use at acemusic.ai, checks the account and stores it. The password is used only to sign in again when ACE Music ends the session and is never returned. The script reads it from `ACEMUSIC_PASSWORD`, never from the command line. Accounts made with Google or a phone number need a password first, see [Setup ACE Music](https://useapi.net/docs/start-here/setup-acemusic?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api).
-- `maxJobs` (1 to 4, default 4, ACE Music's own limit) is how many requests the account runs at once. Posting `email` and `maxJobs` without a password changes only that.
+- [POST /accounts](https://useapi.net/docs/api-acemusic-v1/post-acemusic-accounts?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api) adds an account with `ace_rt`, a cookie you copy from acemusic.ai, see [Manual setup](https://useapi.net/docs/start-here/setup-acemusic?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api#manual-setup). The script reads it from `ACEMUSIC_ACE_RT`, never from the command line.
+- Easier: the [automated setup](https://useapi.net/assets/setup-browser/acemusic.html?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api) adds the account for you. We suggest **Continue with Google** there: we store your Google cookies and try to sign in again when ACE Music ends the session.
+- `maxJobs` (1 to 4, default 4, ACE Music's own limit) is how many requests the account runs at once. Posting `email` and `maxJobs` changes only that.
 - [GET /accounts/{email}](https://useapi.net/docs/api-acemusic-v1/get-acemusic-accounts-email?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api) reads the account live: plan, credits left, the models with their text limits, and the credit costs.
 - Each useapi.net subscription connects 3 ACE Music accounts, up to 100 in total. Requests without `email` go to a healthy account with a free slot. Remove an account with [DELETE /accounts/{email}](https://useapi.net/docs/api-acemusic-v1/delete-acemusic-accounts-email?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api).
 

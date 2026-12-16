@@ -1,9 +1,11 @@
 # Your ACE Music accounts in the ACE Music API by useapi.net: list them, read the live credits, add one, set maxJobs.
 # Usage: python3 accounts.py                                   list the accounts (plan, maxJobs, health)
 #        python3 accounts.py --credits --email you@example.com  live plan, credits left, models and their limits
-#        ACEMUSIC_PASSWORD=… python3 accounts.py --add --email you@example.com [--max-jobs 4]
+#        ACEMUSIC_ACE_RT=… python3 accounts.py --add [--max-jobs 4]
 #        python3 accounts.py --max-jobs 2 --email you@example.com
-# The password is the one you sign in with at acemusic.ai. It is read from ACEMUSIC_PASSWORD, never from the command line.
+# The easiest way to add an account is the automated setup, best with Continue with Google: https://useapi.net/assets/setup-browser/acemusic.html
+# --add takes the ace_rt cookie of acemusic.ai instead, see https://useapi.net/docs/start-here/setup-acemusic#manual-setup
+# It is read from ACEMUSIC_ACE_RT, never from the command line.
 # Full walkthrough: https://useapi.net/docs/articles/ace-music-api-tutorial#several-ace-music-accounts
 
 import os
@@ -25,14 +27,13 @@ def need_email():
 
 
 if a.get('add'):
-    # POST /accounts {email, password, maxJobs?}: signs in to ACE Music, checks the account, then stores it
-    need_email()
-    if not os.environ.get('ACEMUSIC_PASSWORD'):
-        sys.exit("Set ACEMUSIC_PASSWORD to the account's acemusic.ai password")
-    r = api('POST', '/accounts', {'email': email, 'password': os.environ['ACEMUSIC_PASSWORD'], **({'maxJobs': max_jobs} if max_jobs else {})})
+    # POST /accounts {ace_rt, maxJobs?}: checks the cookie with ACE Music, reads the account and its email, then stores it
+    if not os.environ.get('ACEMUSIC_ACE_RT'):
+        sys.exit('Set ACEMUSIC_ACE_RT to the ace_rt cookie of acemusic.ai, or use the automated setup: https://useapi.net/assets/setup-browser/acemusic.html')
+    r = api('POST', '/accounts', {'ace_rt': os.environ['ACEMUSIC_ACE_RT'], **({'maxJobs': max_jobs} if max_jobs else {})})
     if r.status != 200:
         fail('POST /accounts', r)
-    log(f'added: {r.data.get("plan_name") or r.data.get("plan")} plan, {r.data.get("credits")} credits, maxJobs {r.data.get("maxJobs")}')
+    log(f'added {r.data.get("email")}: {r.data.get("plan_name") or r.data.get("plan")} plan, {r.data.get("credits")} credits, maxJobs {r.data.get("maxJobs")}')
 elif max_jobs:
     # POST /accounts {email, maxJobs}: changes only maxJobs (1 to 4), nothing is sent to ACE Music
     need_email()

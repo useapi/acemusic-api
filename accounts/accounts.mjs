@@ -1,9 +1,11 @@
 // Your ACE Music accounts in the ACE Music API by useapi.net: list them, read the live credits, add one, set maxJobs.
 // Usage: node accounts.mjs                                   list the accounts (plan, maxJobs, health)
 //        node accounts.mjs --credits --email you@example.com  live plan, credits left, models and their limits
-//        ACEMUSIC_PASSWORD=… node accounts.mjs --add --email you@example.com [--max-jobs 4]
+//        ACEMUSIC_ACE_RT=… node accounts.mjs --add [--max-jobs 4]
 //        node accounts.mjs --max-jobs 2 --email you@example.com
-// The password is the one you sign in with at acemusic.ai. It is read from ACEMUSIC_PASSWORD, never from the command line.
+// The easiest way to add an account is the automated setup, best with Continue with Google: https://useapi.net/assets/setup-browser/acemusic.html
+// --add takes the ace_rt cookie of acemusic.ai instead, see https://useapi.net/docs/start-here/setup-acemusic#manual-setup
+// It is read from ACEMUSIC_ACE_RT, never from the command line.
 // Full walkthrough: https://useapi.net/docs/articles/ace-music-api-tutorial#several-ace-music-accounts
 
 import { api, args, emailOf, fail, log, requireToken } from '../lib/acemusic.mjs'
@@ -20,15 +22,14 @@ const needEmail = () => {
 }
 
 if (a.add) {
-    // POST /accounts {email, password, maxJobs?}: signs in to ACE Music, checks the account, then stores it
-    needEmail()
-    if (!process.env.ACEMUSIC_PASSWORD) {
-        console.error('Set ACEMUSIC_PASSWORD to the account\'s acemusic.ai password')
+    // POST /accounts {ace_rt, maxJobs?}: checks the cookie with ACE Music, reads the account and its email, then stores it
+    if (!process.env.ACEMUSIC_ACE_RT) {
+        console.error('Set ACEMUSIC_ACE_RT to the ace_rt cookie of acemusic.ai, or use the automated setup: https://useapi.net/assets/setup-browser/acemusic.html')
         process.exit(1)
     }
-    const r = await api('POST', '/accounts', { json: { email, password: process.env.ACEMUSIC_PASSWORD, ...(maxJobs ? { maxJobs } : {}) } })
+    const r = await api('POST', '/accounts', { json: { ace_rt: process.env.ACEMUSIC_ACE_RT, ...(maxJobs ? { maxJobs } : {}) } })
     if (r.status !== 200) fail('POST /accounts', r)
-    log(`added: ${r.data.plan_name ?? r.data.plan} plan, ${r.data.credits} credits, maxJobs ${r.data.maxJobs}`)
+    log(`added ${r.data.email}: ${r.data.plan_name ?? r.data.plan} plan, ${r.data.credits} credits, maxJobs ${r.data.maxJobs}`)
 } else if (maxJobs) {
     // POST /accounts {email, maxJobs}: changes only maxJobs (1 to 4), nothing is sent to ACE Music
     needEmail()
