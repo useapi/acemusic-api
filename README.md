@@ -10,6 +10,7 @@ ACE Music v1 ranks #2 on [Artificial Analysis' vocal music leaderboard](https://
 
 ## New in December 2026
 
+- **December 23:** [your accounts](https://useapi.net/docs/api-acemusic-v1/get-acemusic-accounts?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api) show their ACE Music plan in `plan`, `plan_name` and `plan_original`.
 - **December 16:** [sign in with Google](https://useapi.net/docs/start-here/setup-acemusic?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api) in the automated setup. When ACE Music ends the session, we try to sign in again for you.
 - **December 15:** the [automated setup](https://useapi.net/docs/start-here/setup-acemusic?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api) adds your account in a remote browser, so you copy no cookies.
 
