@@ -1,10 +1,36 @@
-# ACE Music API examples (useapi.net)
+# ACE Music API examples: ACE Music v1 and free ACE-Step v1.5 XL songs, covers and stems (useapi.net)
 
-Runnable Node.js and Python examples for the [ACE Music API](https://useapi.net/docs/api-acemusic-v1?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api) by [useapi.net](https://useapi.net/?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api): two songs per request from a prompt or from your own lyrics on ACE Music v1, ACE Music v1.1 Preview and the free ACE-Step v1.5 XL, then covers, remixes, edits, mashups, stems, WAV, MIDI and MusicXML downloads and scores. It all runs through a REST API on your [ACE Music subscription](https://acemusic.ai/pricing/): Free, Creator $9.90 or Artist $29 a month (as of November 2026). ACE-Step v1.5 XL songs use no credits on any ACE Music plan.
+Node.js and Python examples for the [ACE Music API](https://useapi.net/docs/api-acemusic-v1?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api) by [useapi.net](https://useapi.net/?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api). Each request makes two songs, from a short idea or from your own lyrics, and you can then cover, remix, edit or mash up those songs, or split them into stems. It runs on your [ACE Music subscription](https://acemusic.ai/pricing/): Free, Creator $9.90 or Artist $29 a month (as of November 2026). ACE-Step v1.5 XL songs use no credits on any ACE Music plan. useapi.net is a third-party service, not affiliated with ACE Music or Timedomain.
+
+[![A drum and bass song made with the ACE Music API from one photo: a dancer in a furry turquoise robot costume, with the sound wave of the song below](https://i.ytimg.com/vi/z_aOmILvIng/maxresdefault.jpg)](https://youtube.com/shorts/z_aOmILvIng)
+
+*One photo and one prompt in, a full drum and bass song out, on ACE Music v1. [Hear it on YouTube](https://youtube.com/shorts/z_aOmILvIng), or [see the request](https://useapi.net/docs/articles/ace-music-api-tutorial?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api#guide-songs-with-your-own-audio-and-images).*
 
 ACE Music v1 ranks #2 on [Artificial Analysis' vocal music leaderboard](https://artificialanalysis.ai/music/leaderboard/vocals), ahead of Suno v6 (as of December 2026).
 
-Every example has a Node.js script (`.mjs`) and a Python twin (`.py`), with no dependencies to install, and most read their requests from a `prompts.json` you edit. Each one submits its requests, polls the jobs, downloads the songs into its own `output/` folder and prints what it made. Full walkthrough of every call: **[How to Generate AI Songs with the ACE Music API](https://useapi.net/docs/articles/ace-music-api-tutorial?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api)**.
+## New in December 2026
+
+- **December 16:** [sign in with Google](https://useapi.net/docs/start-here/setup-acemusic?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api) in the automated setup. When ACE Music ends the session, we try to sign in again for you.
+- **December 15:** the [automated setup](https://useapi.net/docs/start-here/setup-acemusic?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api) adds your account in a remote browser, so you copy no cookies.
+
+## Models and features
+
+| Model or feature | What it does | Docs |
+|---|---|---|
+| **ACE Music v1** (`acemusic-v1`) | The default model. Full songs of 30 seconds to 10 minutes from an idea, or from your own style and lyrics | [POST /music](https://useapi.net/docs/api-acemusic-v1/post-acemusic-music?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api) |
+| **ACE Music v1.1 Preview** (`acemusic-v1.1`) | Writes a score first, then the audio, so it can also make covers and mashups | [POST /music](https://useapi.net/docs/api-acemusic-v1/post-acemusic-music?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api) |
+| **ACE-Step v1.5 XL** (`ace-step-1.5-xl`) | The open-source model, free on every plan. Songs of 10 seconds to 4 minutes at the tempo, key and time signature you set | [POST /music](https://useapi.net/docs/api-acemusic-v1/post-acemusic-music?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api) |
+| **Cover, remix, edit** | The song in a new style, a remix, or one part made again with new words. Remix and edit run on ACE-Step, for no credits | [POST /music](https://useapi.net/docs/api-acemusic-v1/post-acemusic-music?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api) |
+| **Mashup** | Two or three songs into one | [POST /music](https://useapi.net/docs/api-acemusic-v1/post-acemusic-music?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api) |
+| **Your own audio or a picture** | Upload a song or an image to guide a new song | [POST /files](https://useapi.net/docs/api-acemusic-v1/post-acemusic-files?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api) |
+| **Stems** | Vocals and instrumental, or drums, bass, guitar, keys, strings, synth and more. Creator or Artist | [POST /music/stems](https://useapi.net/docs/api-acemusic-v1/post-acemusic-music-stems?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api) |
+| **MP3, WAV, MIDI and MusicXML** | Downloads of a song. WAV, MIDI and MusicXML need Creator or Artist | [GET /music/download](https://useapi.net/docs/api-acemusic-v1/get-acemusic-music-download?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api) |
+| **Score** | The sheet music of a song as text | [GET /music/score](https://useapi.net/docs/api-acemusic-v1/get-acemusic-music-score?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api) |
+| **Lyrics and style writers** | ACE Music writes the lyrics or the style, for no credits | [POST /music/lyrics](https://useapi.net/docs/api-acemusic-v1/post-acemusic-music-lyrics?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api), [POST /music/style](https://useapi.net/docs/api-acemusic-v1/post-acemusic-music-style?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api) |
+
+## Examples
+
+Every example has a Node.js script (`.mjs`) and a Python twin (`.py`) with no dependencies, and most read their requests from a `prompts.json` you edit. They wait for the jobs and download the songs into `output/`. The full walkthrough: **[How to Generate AI Songs with the ACE Music API](https://useapi.net/docs/articles/ace-music-api-tutorial?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api)**.
 
 | Example | What it does | Tutorial section |
 |---|---|---|
@@ -107,12 +133,38 @@ The install asks for your useapi.net API token and keeps it in the system keycha
 
 ## Common questions
 
-<!-- Facts as of 2026-11-14, the same as the useapi.net ACE Music API overview (docs/api-acemusic-v1/index.md): acestep.io/pricing (API only on the $49 Studio plan, about 360 songs a month), acemusic.ai/pricing (Creator $9.90, Artist $29, yearly $94.80 and $199). -->
+<!-- Facts from the useapi.net ACE Music API overview and the ACE Music tutorial, read 2026-12-23. acemusic.ai/pricing: Creator $9.90, Artist $29 a month (as of November 2026). -->
 
-- **Is there an ACE Music API?** Through useapi.net, yes: the [ACE Music API](https://useapi.net/docs/api-acemusic-v1?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api) runs ACE Music v1, ACE Music v1.1 Preview and ACE-Step v1.5 XL over REST on your ACE Music account, and these examples call every part of it.
-- **How much does an ACE Music song cost through an API?** Through useapi.net, an ACE-Step v1.5 XL song uses no credits on any ACE Music plan, the Free plan included, against the API of the third-party acestep.io, which needs its $49 a month Studio plan (about 360 songs a month, about $0.14 a song, as of November 2026). An ACE Music v1 song costs 2 credits, $0.013 on Artist billed yearly.
-- **Can Claude or ChatGPT make songs with ACE Music?** Yes, through the useapi.net [ACE Music MCP server](https://useapi.net/docs/api-acemusic-v1/mcp?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api): 15 tools for songs, covers, mashups, stems and scores, connected with your API token or OAuth, nothing to install. Compared with ACE Music's own MCP server at `acemusic.ai/mcp` (as of November 18, 2026), it adds the free ACE-Step v1.5 XL model, MP3 downloads on the Free plan, stems, one-call covers, remixes, edits and mashups, MusicXML, style and lyrics written by ACE Music from a one-line idea, several accounts behind one token, and the same calls over REST. See the [full comparison](https://useapi.net/docs/articles/ace-music-api-tutorial?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api#useapinet-vs-ace-musics-own-mcp-server).
-- More answers: [How to Generate AI Songs with the ACE Music API](https://useapi.net/docs/articles/ace-music-api-tutorial?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api#questions).
+### Is there an ACE Music API?
+
+Yes, through useapi.net: the [ACE Music API](https://useapi.net/docs/api-acemusic-v1?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api) runs ACE Music v1, ACE Music v1.1 Preview and ACE-Step v1.5 XL over REST on your own ACE Music account, the Free plan included. These examples call every part of it.
+
+### Is there a free ACE-Step API?
+
+Through useapi.net, ACE-Step v1.5 XL songs use no credits on any ACE Music plan, the Free plan included. You need no GPU and no installation, only a useapi.net subscription at $15 a month, which covers every API. The [`ace-step-options/`](./ace-step-options) example sets the tempo, the key, the time signature and the length.
+
+### How much does the ACE Music API cost?
+
+Through useapi.net, an ACE Music v1 song uses 2 credits of your ACE Music plan, which is about $0.020 on Creator, and an ACE-Step v1.5 XL song uses none. The [price table](https://useapi.net/docs/api-acemusic-v1?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api#pricing) shows every plan.
+
+### Can Claude or ChatGPT make songs with ACE Music?
+
+Yes, through the useapi.net [ACE Music MCP server](https://useapi.net/docs/api-acemusic-v1/mcp?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api), with 15 tools and nothing to install. It does more than ACE Music's own server at `acemusic.ai/mcp`: it adds the free ACE-Step v1.5 XL model, MP3 downloads on the Free plan, stems, one-call covers, remixes, edits and mashups, MusicXML, and several accounts behind one token. See the [full comparison](https://useapi.net/docs/articles/ace-music-api-tutorial?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api#useapinet-vs-ace-musics-own-mcp-server).
+
+### Is ACE Music a Suno API alternative?
+
+Yes, and through useapi.net you can call it today: ACE Music writes and sings full songs from one idea or from your lyrics, and it also makes covers, mashups and stems. See the [Suno API alternative](https://useapi.net/docs/articles/suno-api-alternative?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api) comparison.
+
+More answers: [How to Generate AI Songs with the ACE Music API](https://useapi.net/docs/articles/ace-music-api-tutorial?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api#questions).
+
+## Tutorials and videos
+
+- [How to Generate AI Songs with the ACE Music API](https://useapi.net/docs/articles/ace-music-api-tutorial?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api). Also in [中文](https://useapi.net/docs/articles/ace-music-api-tutorial-zh?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api) · [日本語](https://useapi.net/docs/articles/ace-music-api-tutorial-ja?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api) · [Español](https://useapi.net/docs/articles/ace-music-api-tutorial-es?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api) · [Português](https://useapi.net/docs/articles/ace-music-api-tutorial-pt?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api) · [Tiếng Việt](https://useapi.net/docs/articles/ace-music-api-tutorial-vi?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api) · [Bahasa Indonesia](https://useapi.net/docs/articles/ace-music-api-tutorial-id?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api) · [ไทย](https://useapi.net/docs/articles/ace-music-api-tutorial-th?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api)
+- [Suno API Alternative: ACE Music, Mureka, Lyria 3.5, TemPolor and MiniMax](https://useapi.net/docs/articles/suno-api-alternative?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api). Also in [中文](https://useapi.net/docs/articles/suno-api-alternative-zh?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api) · [日本語](https://useapi.net/docs/articles/suno-api-alternative-ja?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api) · [Español](https://useapi.net/docs/articles/suno-api-alternative-es?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api) · [Português](https://useapi.net/docs/articles/suno-api-alternative-pt?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api) · [Tiếng Việt](https://useapi.net/docs/articles/suno-api-alternative-vi?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api) · [Bahasa Indonesia](https://useapi.net/docs/articles/suno-api-alternative-id?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api) · [ไทย](https://useapi.net/docs/articles/suno-api-alternative-th?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api)
+- [Five AI Music APIs on the Same Six Briefs: ACE Music v1, TemPolor v4.8, MiniMax Music-3.0, Lyria 3.5 and Mureka V9.5](https://useapi.net/docs/articles/ai-music-flagships-compared?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api), with the [video](https://www.youtube.com/watch?v=MSUGckk4JqU). Also in [中文](https://useapi.net/docs/articles/ai-music-flagships-compared-zh?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api) · [日本語](https://useapi.net/docs/articles/ai-music-flagships-compared-ja?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api) · [Español](https://useapi.net/docs/articles/ai-music-flagships-compared-es?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api) · [Português](https://useapi.net/docs/articles/ai-music-flagships-compared-pt?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api) · [Tiếng Việt](https://useapi.net/docs/articles/ai-music-flagships-compared-vi?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api) · [Bahasa Indonesia](https://useapi.net/docs/articles/ai-music-flagships-compared-id?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api) · [ไทย](https://useapi.net/docs/articles/ai-music-flagships-compared-th?utm_source=github.com&utm_medium=referral&utm_campaign=acemusic-api)
+- Video: [Bleep Boop Bounce, a drum and bass song from one photo](https://youtube.com/shorts/z_aOmILvIng)
+
+More music APIs with examples: [mureka-api](https://github.com/useapi/mureka-api), [flowmusic-api](https://github.com/useapi/flowmusic-api) (Google's Lyria 4), [tempolor-api](https://github.com/useapi/tempolor-api) and [ai-music-comparison](https://github.com/useapi/ai-music-comparison).
 
 ## About useapi.net
 
@@ -122,7 +174,7 @@ Is ACE Music working right now? See the [status page](https://useapi.net/status?
 
 Visit our [Discord Server](https://discord.gg/w28uK3cnmF) or [Telegram Channel](https://t.me/use_api) for any support questions and concerns.
 
-Watch: [a photo of a robot mascot in, a drum and bass song out](https://youtube.com/shorts/z_aOmILvIng). We regularly post guides and tutorials on the [YouTube Channel](https://www.youtube.com/@useapi-net).
+We regularly post guides and tutorials on the [YouTube Channel](https://www.youtube.com/@useapi-net).
 
 ## License
 
